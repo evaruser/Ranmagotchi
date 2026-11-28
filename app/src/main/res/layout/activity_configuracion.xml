@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include layout="@layout/barra_titulo" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swSonido"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🔊 Sonido" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swNotificaciones"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="🔔 Alertas (necesidad crítica, fin del descanso, reparto)" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sw3d"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="🧊 Modelo 3D animado (desactívalo si tu teléfono es lento)" />
+            <TextView android:id="@+id/tvAviso3d" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/rojo_oscuro" android:textSize="12sp"
+                android:visibility="gone"
+                android:text="El 3D se desactivó automáticamente porque el GPU de este dispositivo no pudo dibujarlo. Se muestra la imagen 2D." />
+
+            <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Velocidad del tiempo" />
+            <RadioGroup android:id="@+id/grupoVelocidad" android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/velReal" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Tiempo real (×1): 1 hora de juego = 1 hora real" />
+                <RadioButton android:id="@+id/velDemo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Demostración (×60): 1 hora de juego = 1 minuto real" />
+            </RadioGroup>
+
+            <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Reglas de tiempo" />
+            <TextView android:id="@+id/tvReglas" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnReiniciar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:backgroundTint="@color/rojo_oscuro"
+                android:text="🗑 Reiniciar partida" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarSesion"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Cerrar sesión" />
+            <TextView android:id="@+id/tvAcerca" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:textColor="@color/tinta_suave" android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

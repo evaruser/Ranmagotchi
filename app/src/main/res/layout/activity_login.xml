@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/fondo_titulo" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+
+        <ImageView android:layout_width="180dp" android:layout_height="180dp"
+            android:layout_marginTop="16dp" android:contentDescription="Shampoo"
+            android:src="@drawable/shampoo_base" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            style="@style/TituloRetro" android:textColor="@color/dorado" android:textSize="30sp"
+            android:text="RANMAGOTCHI" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp" android:fontFamily="monospace"
+            android:textColor="@color/crema" android:text="Mascota virtual · Ranma ½ · RetroPet 90" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+
+                <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Inicia sesión" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:id="@+id/capaUsuario" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:hint="Usuario">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editUsuario" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="textNoSuggestions"
+                        android:maxLength="20" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:id="@+id/capaContrasena" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:hint="Contraseña" app:endIconMode="password_toggle"
+                    xmlns:app="http://schemas.android.com/apk/res-auto">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editContrasena" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="textPassword"
+                        android:maxLength="30" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnEntrar"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:text="Iniciar sesión" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Crear cuenta nueva" />
+
+                <ProgressBar android:id="@+id/progreso" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_gravity="center"
+                    android:visibility="gone" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:textSize="12sp"
+                    android:textColor="@color/tinta_suave"
+                    android:text="Tu cuenta y tu avance se guardan en este dispositivo. El juego funciona sin Internet." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

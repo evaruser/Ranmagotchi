@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/fondo_titulo">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center_horizontal" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvTituloEvo" style="@style/TituloRetro" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center"
+            android:textColor="@color/dorado" />
+        <com.example.ranmagotchi.vista3d.Mascota3DView android:id="@+id/mascota3d"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <ImageView android:id="@+id/imgRespaldo" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:contentDescription="Mascota" android:visibility="gone" />
+        <TextView android:id="@+id/tvDetalleEvo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="@drawable/fondo_burbuja"
+            android:padding="14dp" android:textColor="@color/tinta" android:visibility="invisible" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuarEvo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:backgroundTint="@color/dorado" android:text="¡Genial!"
+            android:textColor="@color/tinta" android:visibility="invisible" />
+    </LinearLayout>
+    <View android:id="@+id/destello" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:alpha="0" android:background="@color/white" />
+</FrameLayout>

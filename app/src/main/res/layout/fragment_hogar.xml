@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="12dp">
+
+        <include layout="@layout/vista_habitacion" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingHorizontal="12dp" android:paddingTop="8dp">
+            <TextView android:id="@+id/tvEstado" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:background="@drawable/fondo_carta"
+                android:fontFamily="monospace" android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+                android:textColor="@color/white" android:textStyle="bold" />
+            <TextView android:id="@+id/tvHumana" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                android:background="@drawable/fondo_burbuja" android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp" android:textColor="@color/rosa_fuerte"
+                android:textSize="12sp" android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvMensaje" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_margin="12dp"
+            android:background="@drawable/fondo_burbuja" android:padding="12dp" android:minLines="4"
+            android:textColor="@color/tinta" android:textSize="14sp" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp">
+            <LinearLayout android:id="@+id/contenedorStats" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="14dp"
+            android:layout_marginTop="12dp" android:text="Cuidados" />
+
+        <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="4" android:paddingHorizontal="10dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAlimentar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🍜\nAlimentar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnJugar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🧶\nJugar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnDormir" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="💤\nDormir" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnBanar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🛁\nBañar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCurar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="💊\nCurar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnEntrenar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🥋\nEntrenar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRepartir" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🛵\nRepartir" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnDecorar" style="@style/BotonAccion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="🏮\nDecorar" />
+        </GridLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

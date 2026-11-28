@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Tarjeta" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp">
+        <TextView android:id="@+id/tvEmoji" android:layout_width="52dp" android:layout_height="wrap_content"
+            android:gravity="center" android:textSize="32sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:paddingHorizontal="8dp">
+            <TextView android:id="@+id/tvNombre" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="@color/tinta" android:textStyle="bold" />
+            <TextView android:id="@+id/tvDescripcion" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textSize="12sp" />
+            <TextView android:id="@+id/tvMeta" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:fontFamily="monospace"
+                android:textColor="@color/rojo_oscuro" android:textSize="12sp" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAccion"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="96dp" android:textSize="12sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

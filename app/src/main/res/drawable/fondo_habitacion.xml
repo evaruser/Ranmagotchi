@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="300dp" android:viewportWidth="360" android:viewportHeight="300">
+    <!-- pared -->
+    <path android:fillColor="#FFFDE7EC" android:pathData="M0,0h360v200h-360z"/>
+    <path android:fillColor="#FFF8D3DC" android:pathData="M0,0h20v200h-20zM60,0h20v200h-20zM120,0h20v200h-20zM180,0h20v200h-20zM240,0h20v200h-20zM300,0h20v200h-20z"/>
+    <!-- viga del techo -->
+    <path android:fillColor="#FF8E0000" android:pathData="M0,0h360v14h-360z"/>
+    <path android:fillColor="#FFF9A825" android:pathData="M0,14h360v3h-360z"/>
+    <!-- ventana redonda china -->
+    <path android:fillColor="#FF8E0000" android:pathData="M290,80m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0"/>
+    <path android:fillColor="#FF90CAF9" android:pathData="M290,80m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+    <path android:fillColor="#FFFFF59D" android:pathData="M305,62m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"/>
+    <path android:fillColor="#FF8E0000" android:pathData="M288,40h4v80h-4zM250,78h80v4h-80z"/>
+    <path android:strokeColor="#FF8E0000" android:strokeWidth="3" android:pathData="M262,52h56v56h-56z"/>
+    <!-- zócalo -->
+    <path android:fillColor="#FFC62828" android:pathData="M0,192h360v10h-360z"/>
+    <path android:fillColor="#FFF9A825" android:pathData="M0,200h360v3h-360z"/>
+    <!-- piso de madera -->
+    <path android:fillColor="#FFC68B59" android:pathData="M0,203h360v97h-360z"/>
+    <path android:fillColor="#FFB07445" android:pathData="M0,230h360v2h-360zM0,262h360v2h-360zM0,290h360v2h-360z"/>
+    <path android:fillColor="#FFB07445" android:pathData="M70,203h2v27h-2zM190,203h2v27h-2zM310,203h2v27h-2zM130,232h2v30h-2zM250,232h2v30h-2zM40,264h2v26h-2zM160,264h2v26h-2zM280,264h2v26h-2z"/>
+    <!-- tapete -->
+    <path android:fillColor="#88D81B60" android:pathData="M110,262m-70,0a70,16 0,1 1,140 0a70,16 0,1 1,-140 0" />
+</vector>

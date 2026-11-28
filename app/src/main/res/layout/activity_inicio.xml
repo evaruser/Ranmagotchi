@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/fondo_titulo" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:id="@+id/tvSaludo" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:fontFamily="monospace" android:textColor="@color/crema" android:textSize="16sp" />
+
+        <ImageView android:id="@+id/imgMascota" android:layout_width="220dp" android:layout_height="220dp"
+            android:contentDescription="Mascota" android:src="@drawable/shampoo_base" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            style="@style/TituloRetro" android:textColor="@color/dorado" android:textSize="30sp"
+            android:text="RANMAGOTCHI" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+
+                <TextView android:id="@+id/tvResumen" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+                    android:fontFamily="monospace" android:textColor="@color/tinta" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuar"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="▶ Continuar partida" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnNueva"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="✚ Nueva partida" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSalir"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Cerrar sesión" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

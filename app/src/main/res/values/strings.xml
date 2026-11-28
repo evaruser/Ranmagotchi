@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Ranmagotchi</string>
+    <string name="canal_alertas">Alertas de tu mascota</string>
+    <string name="canal_alertas_desc">Necesidades críticas, fin del descanso y repartos terminados</string>
+</resources>

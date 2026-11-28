@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingTop="8dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="13sp" android:text="Maldición de Jusenkyo: el agua decide su forma." />
+    <RadioGroup android:id="@+id/grupoAgua" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp">
+        <RadioButton android:id="@+id/aguaFria" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:checked="true"
+            android:text="🧊 Agua fría (gratis): +40 higiene, −8 felicidad. Si era humana, vuelve a ser gata." />
+        <RadioButton android:id="@+id/aguaCaliente" android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="♨️ Agua caliente (5 🪙): +40 higiene, +5 felicidad y forma humana 3 min (+50% XP y monedas)." />
+    </RadioGroup>
+    <CheckBox android:id="@+id/usarJabon" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+</LinearLayout>

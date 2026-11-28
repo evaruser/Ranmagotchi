@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView android:id="@+id/barraSuperior" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/fondo_titulo" android:padding="14dp"
+        style="@style/TituloRetro" android:textColor="@color/dorado" android:text="Elige tu personaje" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView android:id="@+id/cardShampoo"
+                style="@style/Tarjeta" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:checkable="true" android:checked="true">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="12dp">
+
+                    <ImageView android:layout_width="120dp" android:layout_height="120dp"
+                        android:contentDescription="Shampoo" android:src="@drawable/shampoo_base" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:paddingStart="8dp">
+
+                        <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Shampoo (珊璞)" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/tinta_suave" android:textSize="12sp"
+                            android:text="Ranma ½ (1989–1996)" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:textSize="13sp"
+                            android:text="Guerrera amazona china que cayó en el estanque de la gata ahogada de Jusenkyo: el agua fría la convierte en gata y la caliente la devuelve a su forma humana. Trabaja repartiendo ramen en el Neko-Hanten." />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="Mecánicas propias" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:text="💧 Agua de Jusenkyo: al bañarla eliges agua fría (gratis, se enoja un poco) o caliente (5 🪙): vuelve a ser humana 3 min y gana +50% de XP y monedas.\n🛵 Reparto de ramen (nivel 2): sale 40 s en bicicleta y regresa con monedas, aunque cierres la app." />
+
+            <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="Nombre" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/capaNombre" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:hint="Nombre de tu mascota"
+                xmlns:app="http://schemas.android.com/apk/res-auto" app:counterEnabled="true"
+                app:counterMaxLength="12">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editNombre" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords"
+                    android:maxLength="12" android:text="Shampoo" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="Temperamento inicial" />
+
+            <RadioGroup android:id="@+id/grupoTemperamento" android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="16dp" android:text="¡Comenzar aventura!" />
+</LinearLayout>

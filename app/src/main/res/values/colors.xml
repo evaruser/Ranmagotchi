@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="rojo">#FFC62828</color>
+    <color name="rojo_oscuro">#FF8E0000</color>
+    <color name="dorado">#FFF9A825</color>
+    <color name="dorado_claro">#FFFFE082</color>
+    <color name="crema">#FFFFF8E1</color>
+    <color name="rosa">#FFF8BBD0</color>
+    <color name="rosa_fuerte">#FFD81B60</color>
+    <color name="tinta">#FF3E2723</color>
+    <color name="tinta_suave">#FF6D4C41</color>
+    <color name="gris_borde">#33000000</color>
+    <color name="stat_alimentacion">#FFEF6C00</color>
+    <color name="stat_felicidad">#FFD81B60</color>
+    <color name="stat_energia">#FFFBC02D</color>
+    <color name="stat_higiene">#FF039BE5</color>
+    <color name="stat_salud">#FF43A047</color>
+</resources>

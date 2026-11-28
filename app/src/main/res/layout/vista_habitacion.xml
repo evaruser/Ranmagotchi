@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/habitacion" android:layout_width="match_parent" android:layout_height="300dp"
+    android:clipChildren="true">
+
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitXY"
+        android:src="@drawable/fondo_habitacion" />
+
+    <TextView android:id="@+id/ranuraTecho" android:layout_width="64dp" android:layout_height="64dp"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="16dp"
+        android:gravity="center" android:textSize="40sp" />
+
+    <TextView android:id="@+id/ranuraPared" android:layout_width="72dp" android:layout_height="72dp"
+        android:layout_gravity="top|start" android:layout_marginStart="26dp" android:layout_marginTop="58dp"
+        android:gravity="center" android:textSize="44sp" />
+
+    <com.example.ranmagotchi.vista3d.Mascota3DView android:id="@+id/mascota3d"
+        android:layout_width="match_parent" android:layout_height="260dp"
+        android:layout_gravity="bottom" android:contentDescription="Mascota en 3D" />
+
+    <ImageView android:id="@+id/imgRespaldo" android:layout_width="200dp" android:layout_height="200dp"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="20dp"
+        android:contentDescription="Mascota" android:src="@drawable/shampoo_base" android:visibility="gone" />
+
+    <TextView android:id="@+id/ranuraPisoIzq" android:layout_width="80dp" android:layout_height="80dp"
+        android:layout_gravity="bottom|start" android:layout_margin="6dp"
+        android:gravity="center" android:textSize="50sp" />
+
+    <TextView android:id="@+id/ranuraPisoDer" android:layout_width="80dp" android:layout_height="80dp"
+        android:layout_gravity="bottom|end" android:layout_margin="6dp"
+        android:gravity="center" android:textSize="50sp" />
+
+    <View android:id="@+id/capaNoche" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#661A237E" android:visibility="gone" />
+
+    <TextView android:id="@+id/textoZzz" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:layout_marginStart="70dp" android:layout_marginBottom="80dp"
+        android:text="💤" android:textSize="40sp" android:visibility="gone" />
+
+    <TextView android:id="@+id/textoReparto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:background="@drawable/fondo_burbuja"
+        android:fontFamily="monospace" android:gravity="center" android:padding="12dp"
+        android:textColor="@color/tinta" android:textSize="16sp" android:textStyle="bold"
+        android:visibility="gone" />
+
+    <FrameLayout android:id="@+id/capaEfectos" android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

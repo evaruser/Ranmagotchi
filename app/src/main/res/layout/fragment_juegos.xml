@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="14dp">
+
+        <TextView style="@style/TituloRetro" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Minijuegos" />
+        <TextView android:id="@+id/tvEnergia" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+            android:textColor="@color/tinta_suave" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="🍜 Memoria de tazones" />
+                <TextView android:id="@+id/tvMemoriaInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnMemoria"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Jugar" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="🥢 Atrapa el ramen" />
+                <TextView android:id="@+id/tvAtrapaInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAtrapa"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Jugar" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

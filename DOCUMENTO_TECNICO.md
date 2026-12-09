@@ -17,7 +17,7 @@ Mascota virtual inspirada en *Ranma ½* (1989–1996). Personaje: **Shampoo** en
 | Nueva partida, continuar o cerrar sesión | Inicio | `ui/InicioActivity` |
 | Elegir personaje: imagen, descripción, nombre y temperamento | Selección | `ui/SeleccionActivity` |
 | Ver el personaje 3D, su estado, los indicadores, las monedas y las acciones | Hogar (pestaña) | `ui/MainActivity`, `ui/HogarFragment` |
-| Jugar dos minijuegos | Juegos (pestaña) | `JuegosFragment`, `MemoriaActivity`, `AtrapaRamenActivity` |
+| Jugar tres minijuegos | Juegos (pestaña) | `JuegosFragment`, `MemoriaActivity`, `AtrapaRamenActivity`, `RestauranteActivity` |
 | Comprar artículos, ver el saldo y usar o equipar lo comprado | Tienda / Inventario (pestaña) | `TiendaFragment` |
 | Decorar la habitación (4 posiciones) | Habitación (botón «Decorar») | `HabitacionActivity` |
 | Ver misiones diarias y logros, y reclamar premios | Misiones (pestaña) | `MisionesFragment` |
@@ -188,7 +188,7 @@ Toda acción exitosa se guarda en Room y, si corresponde, suma avance a las misi
 En el universo de *Ranma ½*, Shampoo se convierte en gata con agua fría y vuelve a ser humana con agua caliente. Al bañarla, el jugador elige:
 
 - **Agua fría (gratis):** +40 higiene y −8 felicidad (la gata odia el agua). Si estaba en forma humana, vuelve a ser gata.
-- **Agua caliente (5 🪙):** +40 higiene, +5 felicidad y **forma humana durante 3 minutos reales**. En forma humana gana **+50% de XP y monedas** en acciones, minijuegos y repartos. En pantalla se ve el contador «♨️ Forma humana: N s», el modelo crece un poco y toma un tinte rosado.
+- **Agua caliente (5 🪙):** +40 higiene, +5 felicidad y **forma humana durante 1 hora real** (`Partida.DURACION_FORMA_HUMANA_MS`). En forma humana gana **+50% de XP y monedas** en acciones, minijuegos y repartos. En pantalla la gata 3D se oculta y en el cuarto aparece Shampoo humana de pie (`drawable-nodpi/shampoo_humana.webp`, `VistaHabitacion.mostrarHumana`), con un «puf» de vapor al aparecer, un balanceo suave y frases propias al tocarla; el contador muestra «♨️ Forma humana: mm:ss».
 - **Jabón perfumado** (opcional, se consume): +20 higiene extra y evita la pérdida de felicidad del agua fría.
 
 *Código:* `Partida.banar()` y `DialogosCuidado.banar()`.
@@ -207,15 +207,17 @@ Shampoo trabaja en el restaurante Neko-Hanten. A partir del **nivel 2** puede sa
 
 ## 8. Minijuegos
 
-Los dos tienen pantalla de instrucciones, botón «Comenzar», interacción real, puntaje, victoria o derrota, opción de repetir, premio proporcional y récord guardado.
+Los tres tienen pantalla de instrucciones, botón «Comenzar», interacción real, puntaje, victoria o derrota, opción de repetir, premio proporcional y récord guardado.
 
-| | Memoria de tazones | Atrapa el ramen |
-|---|---|---|
-| Tipo | memoria por parejas con temporizador | reflejos y coordinación (lienzo propio, 60 fps) |
-| Acceso | 10 ⚡, despierta, salud ≥ 25 | 15 ⚡, despierta, salud ≥ 25 |
-| Puntaje | 10 por pareja + segundos sobrantes (si gana) − fallos después del 8.º | 🍜 = 1, 🐟 = 2, 🥟 = 3 |
-| Victoria | encontrar las 6 parejas en 60 s | sobrevivir 40 s (3 vidas, el 💧 quita una) con ≥ 20 puntos |
-| Premio | monedas = puntaje/2 (+10 si gana); XP = puntaje/3 (+8 si gana, +2 si pierde); ×1.5 si es Guerrera (monedas) o está en forma humana | igual |
+| | Memoria de tazones | Atrapa el ramen | Servicio del Neko-Hanten |
+|---|---|---|---|
+| Tipo | memoria por parejas con temporizador | reflejos y coordinación (lienzo propio, 60 fps) | gestión con arrastrar y soltar (lienzo propio) |
+| Acceso | 10 ⚡, despierta, salud ≥ 25 | 15 ⚡, despierta, salud ≥ 25 | 12 ⚡, despierta, salud ≥ 25 |
+| Puntaje | 10 por pareja + segundos sobrantes (si gana) − fallos después del 8.º | 🍜 = 1, 🐟 = 2, 🥟 = 3 | 2 por orden, +1 si se sirve con más de la mitad de la paciencia |
+| Victoria | encontrar las 6 parejas en 60 s | sobrevivir 40 s (3 vidas, el 💧 quita una) con ≥ 20 puntos | atender a 15 clientes o más; la partida termina cuando 3 clientes se van enojados |
+| Premio | monedas = puntaje/2 (+10 si gana); XP = puntaje/3 (+8 si gana, +2 si pierde); ×1.5 si es Guerrera (monedas) o está en forma humana | igual | igual |
+
+**Servicio del Neko-Hanten** (`RestauranteActivity` + `RestauranteView`, reglas en `modelo/ReglasRestaurante`): los clientes se sientan en 6 mesas y piden un plato en un globo, con una barra de paciencia (verde → rojo). El jugador arrastra el plato desde la bandeja inferior y lo suelta sobre el cliente; un plato equivocado le quita 30 % de paciencia. La dificultad sube con cada cliente atendido: llegan más seguido (de 3.4 s a 1.1 s), puede haber más clientes a la vez (de 2 a 6), tienen menos paciencia (de 10 s a 5 s) y el menú crece de 3 a 5 platos (🍜 🥟 🍙, luego 🍤 a los 5 y 🍵 a los 10).
 
 Se guardan el mejor puntaje, las victorias y las partidas (`record_minijuego`). Si se sale a media partida, el juego pide confirmación y la energía ya gastada no se devuelve.
 

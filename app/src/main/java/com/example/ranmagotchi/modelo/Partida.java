@@ -19,7 +19,7 @@ public class Partida {
     public static final long COOLDOWN_ENTRENAR_MS = 25_000;
     public static final long COOLDOWN_BANO_MS = 45_000;
     public static final long DURACION_REPARTO_MS = 40_000;
-    public static final long DURACION_FORMA_HUMANA_MS = 180_000;
+    public static final long DURACION_FORMA_HUMANA_MS = 3_600_000; // 1 hora real
     public static final int COSTO_AGUA_CALIENTE = 5;
     public static final int MONEDAS_REPARTO = 25;
 
@@ -267,7 +267,7 @@ public class Partida {
             personaje.monedas -= COSTO_AGUA_CALIENTE;
             n.cambiar(0, 5, -4, hig, 0);
             personaje.formaHumanaHasta = ahora + DURACION_FORMA_HUMANA_MS;
-            msg = "¡Agua caliente! " + personaje.nombre + " recuperó su forma humana por 3 min: "
+            msg = "¡Agua caliente! " + personaje.nombre + " recuperó su forma humana por 1 hora: "
                     + "+50% XP y monedas.";
             reaccion = Reaccion.GIRO;
         } else {

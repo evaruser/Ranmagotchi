@@ -53,6 +53,7 @@ public class InicioActivity extends BaseActivity {
                         + " · " + p.personaje.monedas + " 🪙");
                 img.setImageResource(p.personaje.getEtapa().imagen);
                 btnContinuar.setEnabled(true);
+                BotonRetro.pulso(btnContinuar, true);
             }
         });
     }

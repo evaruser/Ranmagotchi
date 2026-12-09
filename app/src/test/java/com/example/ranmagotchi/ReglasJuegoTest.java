@@ -8,7 +8,9 @@ import com.example.ranmagotchi.modelo.CatalogoTienda;
 import com.example.ranmagotchi.modelo.Etapa;
 import com.example.ranmagotchi.modelo.Evolucion;
 import com.example.ranmagotchi.modelo.GestorMisiones;
+import com.example.ranmagotchi.modelo.Minijuego;
 import com.example.ranmagotchi.modelo.Partida;
+import com.example.ranmagotchi.modelo.ReglasRestaurante;
 import com.example.ranmagotchi.modelo.Resultado;
 import com.example.ranmagotchi.modelo.Temperamento;
 
@@ -128,5 +130,32 @@ public class ReglasJuegoTest {
         p.actualizar(T0 + Partida.DURACION_REPARTO_MS + 1000);
         assertEquals(monedas + Partida.MONEDAS_REPARTO, p.personaje.monedas);
         assertEquals(1, p.personaje.vecesRepartos);
+    }
+
+    @Test
+    public void restaurante_cadaVezMasDificil() {
+        // Al atender más clientes: llegan más seguido, hay más mesas ocupadas y menos paciencia.
+        assertTrue(ReglasRestaurante.intervaloLlegada(10) < ReglasRestaurante.intervaloLlegada(0));
+        assertTrue(ReglasRestaurante.paciencia(10) < ReglasRestaurante.paciencia(0));
+        assertTrue(ReglasRestaurante.clientesSimultaneos(9) > ReglasRestaurante.clientesSimultaneos(0));
+        assertEquals(3, ReglasRestaurante.platosDisponibles(0));
+        assertEquals(ReglasRestaurante.PLATOS.length, ReglasRestaurante.platosDisponibles(50));
+        // Con límites razonables aunque la partida sea muy larga.
+        assertEquals(5f, ReglasRestaurante.paciencia(500), 0.001f);
+        assertEquals(ReglasRestaurante.ASIENTOS, ReglasRestaurante.clientesSimultaneos(500));
+    }
+
+    @Test
+    public void restaurante_puntosYPremio() {
+        assertEquals(3, ReglasRestaurante.puntosOrden(0.8f));
+        assertEquals(2, ReglasRestaurante.puntosOrden(0.2f));
+        assertFalse(ReglasRestaurante.gano(ReglasRestaurante.META - 1));
+        assertTrue(ReglasRestaurante.gano(ReglasRestaurante.META));
+        Partida p = nueva();
+        assertTrue(p.iniciarMinijuego(Minijuego.RESTAURANTE, T0).exito);
+        int antes = p.personaje.monedas;
+        p.terminarMinijuego(Minijuego.RESTAURANTE, 40, true, T0 + 60_000);
+        assertTrue(p.personaje.monedas > antes);
+        assertEquals(40, p.record(Minijuego.RESTAURANTE).mejorPuntaje);
     }
 }

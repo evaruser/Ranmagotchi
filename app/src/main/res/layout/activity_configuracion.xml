@@ -36,12 +36,11 @@
             <TextView android:id="@+id/tvReglas" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="12sp" />
 
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnReiniciar"
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnReiniciar" android:tag="btn:rojo"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="24dp" android:backgroundTint="@color/rojo_oscuro"
+                android:layout_marginTop="24dp"
                 android:text="🗑 Reiniciar partida" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarSesion"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarSesion" android:tag="btn:crema"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="Cerrar sesión" />
             <TextView android:id="@+id/tvAcerca" android:layout_width="match_parent"

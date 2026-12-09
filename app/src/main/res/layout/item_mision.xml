@@ -15,7 +15,7 @@
             <TextView android:id="@+id/tvAvance" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="12sp" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnReclamar"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnReclamar" android:tag="btn:dorado"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="8dp" android:minWidth="100dp" android:textSize="12sp" />
     </LinearLayout>

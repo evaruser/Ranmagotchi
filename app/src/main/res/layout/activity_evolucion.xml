@@ -14,7 +14,7 @@
         <TextView android:id="@+id/tvDetalleEvo" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:background="@drawable/fondo_burbuja"
             android:padding="14dp" android:textColor="@color/tinta" android:visibility="invisible" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuarEvo"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuarEvo" android:tag="btn:dorado"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:backgroundTint="@color/dorado" android:text="¡Genial!"
             android:textColor="@color/tinta" android:visibility="invisible" />

@@ -16,7 +16,7 @@
                 android:layout_height="wrap_content" android:fontFamily="monospace"
                 android:textColor="@color/rojo_oscuro" android:textSize="12sp" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnAccion"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAccion" android:tag="btn:verde"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:minWidth="96dp" android:textSize="12sp" />
     </LinearLayout>

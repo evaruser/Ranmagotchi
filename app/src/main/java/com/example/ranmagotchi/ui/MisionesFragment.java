@@ -74,13 +74,17 @@ public class MisionesFragment extends BaseFragment {
         if (pm.reclamada) {
             b.setText("✓ Reclamada");
             b.setEnabled(false);
+            BotonRetro.aplicar(b, BotonRetro.VERDE);
         } else if (pm.completada) {
-            b.setText("Reclamar");
+            b.setText("🎁 Reclamar");
             b.setEnabled(true);
+            BotonRetro.aplicar(b, BotonRetro.DORADO);
+            BotonRetro.pulso(b, true);
             b.setOnClickListener(x -> resultado(GestorMisiones.reclamar(p, m.id)));
         } else {
             b.setText("En progreso");
             b.setEnabled(false);
+            BotonRetro.aplicar(b, BotonRetro.AZUL);
         }
         contenedor.addView(v);
     }

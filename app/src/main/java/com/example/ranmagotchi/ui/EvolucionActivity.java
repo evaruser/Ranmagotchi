@@ -91,6 +91,7 @@ public class EvolucionActivity extends BaseActivity {
                     nueva.descripcion, nueva.ventaja, disciplina, cuidado, bienestar));
             detalle.setVisibility(View.VISIBLE);
             boton.setVisibility(View.VISIBLE);
+            BotonRetro.pulso(boton, true);
             mascota.reaccionar(Reaccion.SALTO);
             terminado = true;
         }, 3900);

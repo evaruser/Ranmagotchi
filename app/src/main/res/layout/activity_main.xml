@@ -30,7 +30,7 @@
             android:fontFamily="monospace" android:paddingHorizontal="8dp" android:paddingVertical="4dp"
             android:textColor="@color/white" android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnConfig"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConfig" android:tag="btn:circulo"
             style="@style/Widget.Material3.Button.TextButton" android:layout_width="48dp"
             android:layout_height="48dp" android:contentDescription="Configuración"
             android:insetLeft="0dp" android:insetRight="0dp" android:padding="0dp"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="boton_color" type="id" />
+    <item name="boton_pulso" type="id" />
+</resources>

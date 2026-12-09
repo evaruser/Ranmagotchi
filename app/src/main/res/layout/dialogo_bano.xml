@@ -11,7 +11,7 @@
             android:text="🧊 Agua fría (gratis): +40 higiene, −8 felicidad. Si era humana, vuelve a ser gata." />
         <RadioButton android:id="@+id/aguaCaliente" android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="♨️ Agua caliente (5 🪙): +40 higiene, +5 felicidad y forma humana 3 min (+50% XP y monedas)." />
+            android:text="♨️ Agua caliente (5 🪙): +40 higiene, +5 felicidad y forma humana durante 1 hora (+50% XP y monedas)." />
     </RadioGroup>
     <CheckBox android:id="@+id/usarJabon" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="6dp" />

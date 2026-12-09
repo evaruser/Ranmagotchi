@@ -140,8 +140,15 @@ public class TiendaFragment extends BaseFragment {
         ((TextView) item.findViewById(R.id.tvMeta)).setText(meta);
         MaterialButton b = item.findViewById(R.id.btnAccion);
         b.setText(textoBoton);
-        b.setEnabled(habilitado);
-        b.setAlpha(textoBoton.startsWith("🔒") ? 0.55f : 1f);
+        boolean bloqueado = textoBoton.startsWith("🔒");
+        b.setEnabled(habilitado && !bloqueado);
+        BotonRetro.aplicar(b, bloqueado ? BotonRetro.GRIS
+                : textoBoton.startsWith("Comprada") ? BotonRetro.VERDE
+                : textoBoton.equals("Comprar") ? BotonRetro.VERDE
+                : textoBoton.equals("Retirar") ? BotonRetro.ROJO
+                : textoBoton.equals("Equipar") ? BotonRetro.MORADO
+                : textoBoton.equals("Dar de comer") ? BotonRetro.NARANJA
+                : BotonRetro.AZUL);
         b.setOnClickListener(accion);
         contenedor.addView(item);
     }

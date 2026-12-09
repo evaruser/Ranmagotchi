@@ -11,7 +11,7 @@
         <TextView android:id="@+id/tvRecord" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFamily="monospace"
             android:textColor="@color/rojo_oscuro" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar" android:tag="btn:verde"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="10dp" android:text="Comenzar" />
     </LinearLayout>

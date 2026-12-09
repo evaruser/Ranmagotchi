@@ -45,7 +45,7 @@
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textSize="13sp"
-                android:text="💧 Agua de Jusenkyo: al bañarla eliges agua fría (gratis, se enoja un poco) o caliente (5 🪙): vuelve a ser humana 3 min y gana +50% de XP y monedas.\n🛵 Reparto de ramen (nivel 2): sale 40 s en bicicleta y regresa con monedas, aunque cierres la app." />
+                android:text="💧 Agua de Jusenkyo: al bañarla eliges agua fría (gratis, se enoja un poco) o caliente (5 🪙): vuelve a ser humana 1 hora y gana +50% de XP y monedas.\n🛵 Reparto de ramen (nivel 2): sale 40 s en bicicleta y regresa con monedas, aunque cierres la app." />
 
             <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_marginTop="16dp"
@@ -72,7 +72,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar"
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar" android:tag="btn:verde"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_margin="16dp" android:text="¡Comenzar aventura!" />
 </LinearLayout>

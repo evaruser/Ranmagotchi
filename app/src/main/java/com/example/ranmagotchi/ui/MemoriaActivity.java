@@ -97,7 +97,7 @@ public class MemoriaActivity extends MinijuegoActivity {
     private void tocar(int i) {
         if (!jugando || bloqueado || resuelta[i] || i == primera) return;
         MaterialButton b = botones.get(i);
-        b.setText(cartas.get(i));
+        voltear(b, cartas.get(i));
         Sonidos.toque(this);
         if (primera < 0) {
             primera = i;
@@ -118,8 +118,8 @@ public class MemoriaActivity extends MinijuegoActivity {
             bloqueado = true;
             actualizarMarcador();
             handler.postDelayed(() -> {
-                botones.get(a).setText(REVERSO);
-                b.setText(REVERSO);
+                voltear(botones.get(a), REVERSO);
+                voltear(b, REVERSO);
                 bloqueado = false;
             }, 700);
         }
@@ -148,5 +148,17 @@ public class MemoriaActivity extends MinijuegoActivity {
     protected void detenerRonda() {
         if (timer != null) timer.cancel();
         handler.removeCallbacksAndMessages(null);
+    }
+
+    /** Gira la carta como si se diera vuelta: media vuelta, cambia la cara y termina el giro. */
+    private void voltear(MaterialButton b, String cara) {
+        b.animate().cancel();
+        b.setCameraDistance(8000 * getResources().getDisplayMetrics().density);
+        b.animate().rotationY(90f).setDuration(110).withEndAction(() -> {
+            b.setText(cara);
+            b.setRotationY(-90f);
+            b.animate().rotationY(0f).setDuration(140)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
+        }).start();
     }
 }

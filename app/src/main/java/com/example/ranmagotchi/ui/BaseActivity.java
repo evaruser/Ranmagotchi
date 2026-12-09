@@ -27,6 +27,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     public void setContentView(int layoutResID) {
         super.setContentView(layoutResID);
         View raiz = ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0);
+        BotonRetro.estilizarArbol(raiz);
         View barra = findViewById(com.example.ranmagotchi.R.id.barraSuperior);
         int arribaOriginal = barra != null ? barra.getPaddingTop() : 0;
         ViewCompat.setOnApplyWindowInsetsListener(raiz, (v, insets) -> {

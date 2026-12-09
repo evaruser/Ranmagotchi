@@ -28,17 +28,15 @@
                     android:layout_height="wrap_content" android:layout_marginBottom="8dp"
                     android:fontFamily="monospace" android:textColor="@color/tinta" />
 
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuar"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnContinuar" android:tag="btn:rojo"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="▶ Continuar partida" />
 
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnNueva"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnNueva" android:tag="btn:dorado"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="✚ Nueva partida" />
 
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnSalir"
-                    style="@style/Widget.Material3.Button.TextButton"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSalir" android:tag="btn:crema"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="Cerrar sesión" />
             </LinearLayout>

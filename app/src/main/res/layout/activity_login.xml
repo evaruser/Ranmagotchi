@@ -50,12 +50,11 @@
                         android:maxLength="30" android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnEntrar"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnEntrar" android:tag="btn:rojo"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="14dp" android:text="Iniciar sesión" />
 
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrar"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrar" android:tag="btn:crema"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="Crear cuenta nueva" />
 

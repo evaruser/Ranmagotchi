@@ -17,9 +17,9 @@ import com.example.ranmagotchi.modelo.Necesidades;
 import com.example.ranmagotchi.modelo.Partida;
 import com.example.ranmagotchi.modelo.RecordMinijuego;
 
-/** Selección de los dos minijuegos con sus récords. */
+/** Selección de los minijuegos con sus récords. */
 public class JuegosFragment extends BaseFragment {
-    private TextView tvEnergia, tvMemoria, tvAtrapa;
+    private TextView tvEnergia, tvMemoria, tvAtrapa, tvRestaurante;
 
     @Nullable
     @Override
@@ -28,6 +28,9 @@ public class JuegosFragment extends BaseFragment {
         tvEnergia = v.findViewById(R.id.tvEnergia);
         tvMemoria = v.findViewById(R.id.tvMemoriaInfo);
         tvAtrapa = v.findViewById(R.id.tvAtrapaInfo);
+        tvRestaurante = v.findViewById(R.id.tvRestauranteInfo);
+        v.findViewById(R.id.btnRestaurante).setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), RestauranteActivity.class)));
         v.findViewById(R.id.btnMemoria).setOnClickListener(x ->
                 startActivity(new Intent(requireContext(), MemoriaActivity.class)));
         v.findViewById(R.id.btnAtrapa).setOnClickListener(x ->
@@ -43,6 +46,7 @@ public class JuegosFragment extends BaseFragment {
                 + " ⚡ · Ganas monedas y XP según tu puntaje." + bono);
         tvMemoria.setText(info(p, Minijuego.MEMORIA));
         tvAtrapa.setText(info(p, Minijuego.ATRAPA_RAMEN));
+        tvRestaurante.setText(info(p, Minijuego.RESTAURANTE));
     }
 
     private String info(Partida p, Minijuego j) {

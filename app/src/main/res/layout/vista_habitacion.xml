@@ -23,6 +23,11 @@
         android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="20dp"
         android:contentDescription="Mascota" android:src="@drawable/shampoo_base" android:visibility="gone" />
 
+    <ImageView android:id="@+id/imgHumana" android:layout_width="wrap_content" android:layout_height="272dp"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="6dp"
+        android:adjustViewBounds="true" android:contentDescription="Shampoo en forma humana"
+        android:src="@drawable/shampoo_humana" android:visibility="gone" />
+
     <TextView android:id="@+id/ranuraPisoIzq" android:layout_width="80dp" android:layout_height="80dp"
         android:layout_gravity="bottom|start" android:layout_margin="6dp"
         android:gravity="center" android:textSize="50sp" />

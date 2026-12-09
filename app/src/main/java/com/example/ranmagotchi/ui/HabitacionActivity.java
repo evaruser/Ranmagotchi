@@ -67,7 +67,8 @@ public class HabitacionActivity extends BaseActivity implements Partida.Observad
         long ahora = System.currentTimeMillis();
         mascota.setEstado(p.estado(ahora));
         mascota.setEtapa(p.personaje.getEtapa());
-        mascota.setOculta(p.personaje.estaRepartiendo(ahora));
+        VistaHabitacion.mostrarHumana(findViewById(R.id.habitacion), mascota,
+                p.personaje.esHumana(ahora), p.personaje.estaRepartiendo(ahora));
         VistaHabitacion.pintar(raizHabitacion, p, true);
         tvExtra.setText("🪙 " + p.personaje.monedas);
         String nueva = p.inventario.todo() + "|" + p.decoracion;
@@ -102,6 +103,7 @@ public class HabitacionActivity extends BaseActivity implements Partida.Observad
             });
             grupo.addView(chip);
         }
+        BotonRetro.estilizarArbol(card);
         MaterialButton retirar = card.findViewById(R.id.btnRetirar);
         retirar.setEnabled(equipado != null);
         retirar.setOnClickListener(v -> Ui.resultado(this, p.retirar(r)));

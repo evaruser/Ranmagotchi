@@ -34,6 +34,7 @@ public class HogarFragment extends BaseFragment {
     private static final int[] COLORES = {R.color.stat_alimentacion, R.color.stat_felicidad,
             R.color.stat_energia, R.color.stat_higiene, R.color.stat_salud};
     private static final String[] FRASES = {"¡Nǐ hǎo!", "¡Nyaa~!", "¡Shampoo feliz!", "¿Ramen?", "¡Wo ai ni, Ranma!"};
+    private static final String[] FRASES_HUMANA = {"Nǐ hǎo! 👋", "¿Quieres ramen? 🍜", "Wo ài nǐ ♥", "¡Airen! 💕", "Shampoo es la más fuerte 💪"};
 
     private Mascota3DView mascota;
     private View imgRespaldo, capaNoche, textoZzz;
@@ -70,6 +71,14 @@ public class HogarFragment extends BaseFragment {
             Ui.flotante(capaEfectos, FRASES[azar.nextInt(FRASES.length)]);
         });
 
+        raiz.findViewById(R.id.imgHumana).setOnClickListener(v -> {
+            Sonidos.toque(requireContext());
+            Ui.flotante(capaEfectos, FRASES_HUMANA[azar.nextInt(FRASES_HUMANA.length)]);
+            v.animate().translationY(-18 * getResources().getDisplayMetrics().density).setDuration(140)
+                    .withEndAction(() -> v.animate().translationY(0).setDuration(260)
+                            .setInterpolator(new android.view.animation.BounceInterpolator()).start()).start();
+        });
+
         LinearLayout cont = raiz.findViewById(R.id.contenedorStats);
         for (int i = 0; i < 5; i++) {
             View fila = inf.inflate(R.layout.item_stat, cont, false);
@@ -95,6 +104,13 @@ public class HogarFragment extends BaseFragment {
         btnRepartir.setOnClickListener(v -> accion(partida().iniciarReparto(ahora())));
         raiz.findViewById(R.id.btnDecorar).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), HabitacionActivity.class)));
+        int[] ids = {R.id.btnAlimentar, R.id.btnJugar, R.id.btnDormir, R.id.btnBanar,
+                R.id.btnCurar, R.id.btnEntrenar, R.id.btnRepartir, R.id.btnDecorar};
+        for (int i = 0; i < ids.length; i++) {
+            MaterialButton boton = raiz.findViewById(ids[i]);
+            BotonRetro.texto(boton, boton.getText().toString());
+            if (b == null) BotonRetro.entrada(boton, i);
+        }
         return raiz;
     }
 
@@ -155,8 +171,7 @@ public class HogarFragment extends BaseFragment {
         mascota.setEstado(e);
         mascota.setEtapa(per.getEtapa());
         mascota.setHumana(per.esHumana(ahora));
-        mascota.setOculta(repartiendo);
-        imgRespaldo.setAlpha(repartiendo ? 0f : 1f);
+        VistaHabitacion.mostrarHumana(raiz, mascota, per.esHumana(ahora), repartiendo);
         VistaHabitacion.pintar(raiz, p, false);
         capaNoche.setVisibility(per.dormida ? View.VISIBLE : View.GONE);
         textoZzz.setVisibility(per.dormida ? View.VISIBLE : View.GONE);
@@ -169,14 +184,14 @@ public class HogarFragment extends BaseFragment {
         tvEstado.setBackgroundTintList(ColorStateList.valueOf(e.color));
         if (per.esHumana(ahora)) {
             tvHumana.setVisibility(View.VISIBLE);
-            tvHumana.setText("♨️ Forma humana: " + ((per.formaHumanaHasta - ahora) / 1000 + 1) + " s");
+            tvHumana.setText("♨️ Forma humana: " + VistaHabitacion.restante(per.formaHumanaHasta - ahora));
         } else {
             tvHumana.setVisibility(View.GONE);
         }
         if (mensajeTemporal != null && ahora < mensajeHasta) {
             tvMensaje.setText(mensajeTemporal);
             tvMensaje.setBackgroundResource(mensajeError ? R.drawable.fondo_burbuja_error : R.drawable.fondo_burbuja_ok);
-        } else if (mascota.disponible() && mascota.estaDeambulando()) {
+        } else if (mascota.disponible() && mascota.estaDeambulando() && !per.esHumana(ahora)) {
             tvMensaje.setText("🐾 Como no le haces caso, " + per.nombre + " se aburrió y se puso a pasear "
                     + "por la habitación. Toca la pantalla para llamar su atención.");
             tvMensaje.setBackgroundResource(R.drawable.fondo_burbuja);
@@ -194,9 +209,10 @@ public class HogarFragment extends BaseFragment {
             valores[i].setTextColor(ContextCompat.getColor(requireContext(),
                     val < 25 ? R.color.rojo : R.color.tinta));
         }
-        btnDormir.setText(per.dormida ? "☀️\nDespertar" : "💤\nDormir");
+        BotonRetro.texto(btnDormir, per.dormida ? "☀️\nDespertar" : "💤\nDormir");
+        BotonRetro.aplicar(btnDormir, per.dormida ? BotonRetro.DORADO : BotonRetro.INDIGO);
         boolean repartoBloqueado = per.nivel < Nivel.NIVEL_REPARTO;
-        btnRepartir.setText(repartoBloqueado ? "🔒\nNivel " + Nivel.NIVEL_REPARTO : "🛵\nRepartir");
-        btnRepartir.setAlpha(repartoBloqueado ? 0.6f : 1f);
+        BotonRetro.texto(btnRepartir, repartoBloqueado ? "🔒\nNivel " + Nivel.NIVEL_REPARTO : "🛵\nRepartir");
+        BotonRetro.aplicar(btnRepartir, repartoBloqueado ? BotonRetro.GRIS : BotonRetro.TURQUESA);
     }
 }

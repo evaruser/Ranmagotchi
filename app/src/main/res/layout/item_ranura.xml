@@ -8,7 +8,7 @@
             android:textColor="@color/tinta" android:textStyle="bold" />
         <com.google.android.material.chip.ChipGroup android:id="@+id/grupoDecoraciones"
             android:layout_width="match_parent" android:layout_height="wrap_content" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnRetirar"
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnRetirar" android:tag="btn:rojo"
             style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:text="Retirar" />
     </LinearLayout>

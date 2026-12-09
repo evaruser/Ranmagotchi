@@ -14,6 +14,13 @@ public abstract class BaseFragment extends Fragment implements Partida.Observado
     }
 
     @Override
+    public void onViewCreated(@androidx.annotation.NonNull android.view.View view,
+                              @androidx.annotation.Nullable android.os.Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        BotonRetro.estilizarArbol(view);
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
         conectar();

@@ -18,7 +18,7 @@
                     android:layout_height="wrap_content" android:text="🍜 Memoria de tazones" />
                 <TextView android:id="@+id/tvMemoriaInfo" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnMemoria"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnMemoria" android:tag="btn:naranja"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:text="Jugar" />
             </LinearLayout>
@@ -33,7 +33,22 @@
                     android:layout_height="wrap_content" android:text="🥢 Atrapa el ramen" />
                 <TextView android:id="@+id/tvAtrapaInfo" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnAtrapa"
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAtrapa" android:tag="btn:rosa"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Jugar" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Tarjeta"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView style="@style/SubtituloRetro" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="🏮 Servicio del Neko-Hanten" />
+                <TextView android:id="@+id/tvRestauranteInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRestaurante" android:tag="btn:turquesa"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:text="Jugar" />
             </LinearLayout>
